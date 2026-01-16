@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCASFolio Evolution - Deep Purple Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600&family=Mali:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-purple: #2d1b4d;
+            --primary-purple: #6a4c93;
+            --light-purple: #b794f4;
+            --glass-purple: rgba(106, 76, 147, 0.2);
+            --glass-white: rgba(255, 255, 255, 0.05);
+            --gold: #ffcc33;
+            --text-light: #f3e8ff;
+            --font-main: 'Sarabun', sans-serif;
+            --font-cute: 'Mali', cursive;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: var(--font-main); 
+            background: radial-gradient(circle at top right, #4b3073, #2d1b4d, #1a0b2e);
+            color: var(--text-light); 
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Elements */
+        .bg-decor {
+            position: fixed;
+            z-index: -1;
+            filter: blur(80px);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .blob1 { width: 500px; height: 500px; background: rgba(106, 76, 147, 0.3); top: -200px; right: -100px; animation: move 20s infinite alternate; }
+        .blob2 { width: 400px; height: 400px; background: rgba(183, 148, 244, 0.15); bottom: -100px; left: -100px; animation: move 25s infinite alternate-reverse; }
+
+        @keyframes move {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(100px, 150px) scale(1.2); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--deep-purple); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-purple); border-radius: 10px; border: 2px solid var(--deep-purple); }
+
+        .app-wrapper { display: flex; min-height: 100vh; }
+
+        /* Sidebar Glassmorphism - No White! */
+        .sidebar {
+            width: 280px;
+            background: rgba(45, 27, 77, 0.7);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(183, 148, 244, 0.2);
+            padding: 40px 25px;
+            position: fixed;
+            height: 100vh;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: var(--font-cute);
+            font-size: 1.8rem;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 50px;
+            text-shadow: 0 0 15px rgba(255, 204, 51, 0.4);
+        }
+
+        .nav-menu { list-style: none; }
+        .nav-item {
+            padding: 15px 25px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: var(--light-purple);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid transparent;
+        }
+        .nav-item:hover {
+            background: var(--glass-purple);
+            color: white;
+            transform: translateX(5px);
+            border-color: var(--light-purple);
+        }
+        .nav-item.active {
+            background: linear-gradient(45deg, var(--primary-purple), var(--light-purple));
+            color: white;
+            box-shadow: 0 8px 25px rgba(106, 76, 147, 0.5);
+        }
+
+        /* Main Content Area */
+        .main-content { margin-left: 280px; flex: 1; padding: 50px; position: relative; }
+
+        /* Deep Glass Cards */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 35px;
+            padding: 35px;
+            border: 1px solid rgba(183, 148, 244, 0.15);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+        .card:hover { border-color: rgba(183, 148, 244, 0.4); }
+
+        .card-title {
+            font-family: var(--font-cute);
+            color: var(--gold);
+            margin-bottom: 25px;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Form Styling for Dark Theme */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        label { 
+            display: block; font-size: 0.9rem; margin-bottom: 8px; font-weight: 600; 
+            color: var(--light-purple); font-family: var(--font-cute);
+        }
+        input, select, textarea {
+            width: 100%; padding: 15px; border: 1px solid rgba(183, 148, 244, 0.3); 
+            border-radius: 20px; outline: none; transition: 0.3s; 
+            background: rgba(0, 0, 0, 0.2); color: white;
+        }
+        input:focus { border-color: var(--gold); box-shadow: 0 0 10px rgba(255, 204, 51, 0.2); }
+        select option { background: var(--deep-purple); color: white; }
+
+        .btn-magic {
+            background: linear-gradient(45deg, var(--primary-purple), #9d81bd);
+            color: white; border: none; padding: 18px; border-radius: 20px;
+            cursor: pointer; font-weight: bold; font-family: var(--font-cute);
+            font-size: 1.1rem; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            transition: 0.3s; width: 100%; margin-top: 10px;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-magic:hover { transform: scale(1.02); filter: brightness(1.2); }
+
+        /* Preview View (Ultra Dark & Premium) */
+        .preview-hero {
+            background: linear-gradient(135deg, rgba(106, 76, 147, 0.8) 0%, rgba(45, 27, 77, 0.9) 100%);
+            border-radius: 40px; padding: 60px 40px; color: white; display: flex; 
+            align-items: center; gap: 40px; position: relative; overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .avatar-frame { position: relative; z-index: 1; }
+        .avatar-frame::before {
+            content: ''; position: absolute; width: 110%; height: 110%; 
+            border: 2px solid var(--gold); border-radius: 35px; top: -5%; left: -5%;
+            animation: rotate 12s linear infinite; opacity: 0.5;
+        }
+
+        .preview-avatar {
+            width: 160px; height: 160px; border-radius: 30px; object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Activity Cards (Deep Purple Style) */
+        .activity-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }
+        .activity-card {
+            background: rgba(255, 255, 255, 0.03); border-radius: 30px; overflow: hidden;
+            border: 1px solid rgba(183, 148, 244, 0.1);
+            transition: all 0.4s ease;
+        }
+        .activity-card:hover { transform: translateY(-10px); border-color: var(--gold); background: rgba(255, 255, 255, 0.07); }
+        
+        .activity-img-box { position: relative; height: 220px; overflow: hidden; }
+        .activity-img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .activity-card:hover .activity-img-box img { transform: scale(1.1); }
+        
+        .activity-tag {
+            position: absolute; top: 15px; left: 15px; padding: 6px 15px;
+            border-radius: 12px; font-size: 0.75rem; font-weight: bold;
+            background: var(--gold); color: var(--deep-purple);
+        }
+
+        .view-section { display: none; animation: fadeIn 0.6s ease-out; }
+        .view-section.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+
+        @media (max-width: 900px) {
+            .sidebar { width: 85px; padding: 30px 10px; }
+            .sidebar span { display: none; }
+            .main-content { margin-left: 85px; padding: 25px; }
+            .preview-hero { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-decor blob1"></div>
+<div class="bg-decor blob2"></div>
+
+<div class="app-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">TCAS<span>Folio</span> 🔮</div>
+        <ul class="nav-menu">
+            <li class="nav-item active" onclick="switchTab('profile', this)">🌌 <span>ข้อมูลโปรไฟล์</span></li>
+            <li class="nav-item" onclick="switchTab('activity', this)">🏅 <span>คลังผลงาน</span></li>
+            <li class="nav-item" onclick="switchTab('preview', this)">🐘 <span>พอร์ตฉบับมช.</span></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- SECTION: PROFILE -->
+        <section id="tab-profile" class="view-section active">
+            <h2 class="card-title" style="font-size: 2rem;">ข้อมูลส่วนตัวลูกช้าง 🐘</h2>
+            <div class="card">
+                <div class="form-grid">
+                    <div class="form-group" style="grid-column: span 2; text-align: center;">
+                        <div style="position: relative; display: inline-block;">
+                            <img id="p-img-preview" src="https://via.placeholder.com/150/4b3073/ffffff?text=User" style="width: 150px; height: 150px; border-radius: 40px; object-fit: cover; border: 3px solid var(--light-purple);">
+                            <label for="p-img-input" style="position: absolute; bottom: -5px; right: -5px; background: var(--gold); color: var(--deep-purple); width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1.2rem; border: 3px solid var(--deep-purple);">📷</label>
+                            <input type="file" id="p-img-input" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>ชื่อ-นามสกุล</label>
+                        <input type="text" id="p-name" placeholder="ชื่อ-นามสกุล">
+                    </div>
+                    <div class="form-group">
+                        <label>สถาบันการศึกษา</label>
+                        <input type="text" id="p-school" placeholder="โรงเรียน">
+                    </div>
+                    <div class="form-group">
+                        <label>GPAX</label>
+                        <input type="text" id="p-gpax" placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label>คณะเป้าหมาย</label>
+                        <input type="text" id="p-target" placeholder="เลือกคณะในฝัน">
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label>Motto / คำคมประจำตัว</label>
+                        <textarea id="p-bio" rows="3" placeholder="สิ่งที่เป็นแรงบันดาลใจของคุณ..."></textarea>
+                    </div>
+                </div>
+                <button class="btn-magic" onclick="saveProfile()">บันทึกข้อมูลม่วงทอง 💜💛</button>
+            </div>
+        </section>
+
+        <!-- SECTION: ACTIVITIES -->
+        <section id="tab-activity" class="view-section">
+            <h2 class="card-title" style="font-size: 2rem;">รวบรวมความภูมิใจ 🏆</h2>
+            <div class="card">
+                <form id="activityForm">
+                    <div class="form-grid">
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label>ชื่อกิจกรรม / เกียรติบัตร</label>
+                            <input type="text" id="a-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label>ประเภท</label>
+                            <select id="a-category">
+                                <option value="academic">📚 วิชาการ / อบรม</option>
+                                <option value="volunteer">💖 จิตอาสา</option>
+                                <option value="leader">⭐ ผู้นำกิจกรรม</option>
+                                <option value="special">🚀 ทักษะพิเศษ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>วันที่กิจกรรม</label>
+                            <input type="date" id="a-date" required>
+                        </div>
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label>รูปภาพหลักฐาน (Certificate/Photo)</label>
+                            <input type="file" id="a-image" accept="image/*" required>
+                        </div>
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label>สรุปสั้นๆ (สะท้อนผลลัพธ์)</label>
+                            <textarea id="a-desc" rows="2"></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-magic">เพิ่มเข้าคลังพอร์ต 🌌</button>
+                </form>
+            </div>
+
+            <div id="activity-list-edit" class="activity-grid" style="margin-top: 40px;"></div>
+        </section>
+
+        <!-- SECTION: PREVIEW -->
+        <section id="tab-preview" class="view-section">
+            <div class="preview-hero">
+                <div class="avatar-frame">
+                    <img id="v-img" src="https://via.placeholder.com/160/4b3073/ffffff" class="preview-avatar">
+                </div>
+                <div>
+                    <h1 id="v-name" style="font-family: var(--font-header); font-size: 2.8rem; color: var(--gold);">ชื่อผู้สมัคร</h1>
+                    <p id="v-school" style="opacity: 0.8; font-size: 1.2rem; margin-top: 5px;">📍 <span id="v-school-text">โรงเรียน</span></p>
+                    <div style="margin-top: 25px; display: flex; gap: 15px; flex-wrap: wrap;">
+                        <div style="background: rgba(183, 148, 244, 0.2); border: 1px solid var(--light-purple); padding: 10px 20px; border-radius: 20px;">
+                            <span style="color: var(--light-purple); font-size: 0.8rem; display: block;">GPAX</span>
+                            <span id="v-gpax" style="font-weight: bold; font-size: 1.2rem;">0.00</span>
+                        </div>
+                        <div style="background: rgba(255, 204, 51, 0.1); border: 1px solid var(--gold); padding: 10px 20px; border-radius: 20px;">
+                            <span style="color: var(--gold); font-size: 0.8rem; display: block;">TARGET</span>
+                            <span id="v-target" style="font-weight: bold; font-size: 1.2rem;">คณะที่เลือก</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 30px; background: rgba(106, 76, 147, 0.1);">
+                <h3 class="card-title">✨ My Personal Statement</h3>
+                <p id="v-bio" style="font-size: 1.1rem; line-height: 1.8; color: var(--text-light); white-space: pre-line;">แนะนำตัวเองได้ที่นี่...</p>
+            </div>
+
+            <h3 class="card-title" style="font-size: 1.8rem; margin: 50px 0 30px 0; justify-content: center;">✦ กิจกรรมและผลงานที่คัดเลือก ✦</h3>
+            <div id="v-activity-grid" class="activity-grid"></div>
+        </section>
+
+    </main>
+</div>
+
+<script>
+    // System Logic
+    let profile = JSON.parse(localStorage.getItem('cmu_deep_profile')) || {
+        name: '', school: '', gpax: '', target: '', bio: '', image: 'https://via.placeholder.com/150/4b3073/ffffff?text=User'
+    };
+    let activities = JSON.parse(localStorage.getItem('cmu_deep_activities')) || [];
+
+    window.onload = () => {
+        initUI();
+        renderActivityList();
+    };
+
+    function initUI() {
+        document.getElementById('p-name').value = profile.name;
+        document.getElementById('p-school').value = profile.school;
+        document.getElementById('p-gpax').value = profile.gpax;
+        document.getElementById('p-target').value = profile.target;
+        document.getElementById('p-bio').value = profile.bio;
+        document.getElementById('p-img-preview').src = profile.image;
+    }
+
+    function switchTab(tabId, el) {
+        document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+        document.getElementById('tab-' + tabId).classList.add('active');
+        el.classList.add('active');
+        if(tabId === 'preview') renderPreview();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('p-img-input').addEventListener('change', function(e) {
+        if (!e.target.files[0]) return;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+            profile.image = event.target.result;
+            document.getElementById('p-img-preview').src = profile.image;
+        };
+        reader.readAsDataURL(e.target.files[0]);
+    });
+
+    function saveProfile() {
+        profile.name = document.getElementById('p-name').value;
+        profile.school = document.getElementById('p-school').value;
+        profile.gpax = document.getElementById('p-gpax').value;
+        profile.target = document.getElementById('p-target').value;
+        profile.bio = document.getElementById('p-bio').value;
+        localStorage.setItem('cmu_deep_profile', JSON.stringify(profile));
+        alert('บันทึกข้อมูลเรียบร้อยแล้ว 💜✨');
+    }
+
+    document.getElementById('activityForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const file = document.getElementById('a-image').files[0];
+        if (!file) return;
+        
+        const reader = new FileReader();
+        reader.onload = (event) => {
+            const act = {
+                id: Date.now(),
+                title: document.getElementById('a-title').value,
+                category: document.getElementById('a-category').value,
+                date: document.getElementById('a-date').value,
+                desc: document.getElementById('a-desc').value,
+                image: event.target.result
+            };
+            activities.push(act);
+            localStorage.setItem('cmu_deep_activities', JSON.stringify(activities));
+            this.reset();
+            renderActivityList();
+        };
+        reader.readAsDataURL(file);
+    });
+
+    function renderActivityList() {
+        const container = document.getElementById('activity-list-edit');
+        container.innerHTML = activities.length ? '' : '<p style="grid-column:1/-1; text-align:center; padding:50px; opacity:0.3;">ยังไม่มีผลงานในคลัง...</p>';
+        activities.slice().reverse().forEach(act => {
+            const div = document.createElement('div');
+            div.className = 'activity-card';
+            div.style.display = 'flex';
+            div.style.alignItems = 'center';
+            div.style.marginBottom = '15px';
+            div.innerHTML = `
+                <img src="${act.image}" style="width:80px; height:80px; object-fit:cover; border-radius:15px; margin:15px; border:1px solid rgba(255,255,255,0.1);">
+                <div style="flex:1;">
+                    <div style="font-weight:bold; color:var(--light-purple);">${act.title}</div>
+                    <div style="font-size:0.8rem; color:var(--gold); opacity:0.8;">${act.category}</div>
+                </div>
+                <button onclick="deleteAct(${act.id})" style="color:#ff6b6b; border:none; background:none; cursor:pointer; padding:20px;">🗑️</button>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    function deleteAct(id) {
+        if(confirm('ต้องการลบรายการนี้ใช่ไหม?')) {
+            activities = activities.filter(a => a.id !== id);
+            localStorage.setItem('cmu_deep_activities', JSON.stringify(activities));
+            renderActivityList();
+        }
+    }
+
+    function renderPreview() {
+        document.getElementById('v-name').innerText = profile.name || 'ชื่อผู้สมัคร';
+        document.getElementById('v-school-text').innerText = profile.school || 'โรงเรียนของคุณ';
+        document.getElementById('v-gpax').innerText = profile.gpax || '0.00';
+        document.getElementById('v-target').innerText = profile.target || 'คณะในฝัน';
+        document.getElementById('v-bio').innerText = profile.bio || 'ยังไม่มีข้อมูลการแนะนำตัว';
+        document.getElementById('v-img').src = profile.image;
+
+        const grid = document.getElementById('v-activity-grid');
+        grid.innerHTML = '';
+        activities.slice().reverse().forEach(act => {
+            const card = document.createElement('div');
+            card.className = 'activity-card';
+            card.innerHTML = `
+                <div class="activity-img-box">
+                    <img src="${act.image}">
+                    <span class="activity-tag">${act.category.toUpperCase()}</span>
+                </div>
+                <div style="padding:25px;">
+                    <p style="color:var(--gold); font-size:0.85rem; font-weight:bold; margin-bottom:10px;">📅 ${new Date(act.date).toLocaleDateString('th-TH')}</p>
+                    <h4 style="margin-bottom:12px; font-family:var(--font-cute); font-size:1.2rem; color:white;">${act.title}</h4>
+                    <p style="font-size:0.95rem; color:var(--light-purple); line-height:1.6; opacity:0.9;">${act.desc}</p>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+</script>
+
+</body>
+</html>
